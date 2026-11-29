@@ -127,6 +127,10 @@ are reachable: <tt>c/category/value</tt> and
 <tt>c/category/defining_code/code_string</tt>,
 <tt>c/language/code_string</tt>, <tt>c/territory/code_string</tt>,
 <tt>c/composer/name</tt> and <tt>c/composer/external_ref/id/value</tt>.
+The context's other_context is archetyped content like the rest:
+<tt>c/context/other_context[at0001]/items[at0002]/value/value</tt> works
+in SELECT, WHERE and ORDER BY, and CONTAINS finds the CLUSTERs and
+ELEMENTs inside it.
 
 ==Supplying data to AQL
 

@@ -70,6 +70,9 @@ module OpenEHR
       class EventContext < OpenEHR::RM::Common::Archetyped::Pathable
         attr_reader :start_time, :setting, :participations, :location
         attr_accessor :end_time, :other_context, :health_care_facility
+        # other_context is archetyped content, so paths and AQL
+        # CONTAINS go into it (#168).
+        path_attribute :other_context
 
         def initialize(args = { })
           super(args)

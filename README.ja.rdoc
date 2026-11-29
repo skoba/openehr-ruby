@@ -126,6 +126,9 @@ content と context のパスのほかに、COMPOSITION そのものの属性も
 <tt>c/category/value</tt> と <tt>c/category/defining_code/code_string</tt>、
 <tt>c/language/code_string</tt>、<tt>c/territory/code_string</tt>、
 <tt>c/composer/name</tt> と <tt>c/composer/external_ref/id/value</tt>。
+context の other_context も、ほかと同じく archetype の中身として扱う:
+<tt>c/context/other_context[at0001]/items[at0002]/value/value</tt> は
+SELECT・WHERE・ORDER BY で使え、CONTAINS はその中の CLUSTER と ELEMENT も見つける。
 
 ==AQL にデータを渡す
 
