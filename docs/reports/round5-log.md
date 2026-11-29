@@ -320,3 +320,44 @@ R-20261128-14 の「2.10.0 のあと」の 3 による。対象は master `f4cda
 - `lib/openehr/version.rb` を 2.11.0 にする
 - 版番号を変える PR なので、マージは人間。マージがタグの承認になる(R-20261126-4 の 1)
 - 2.10.0 の `gem push` がまだなら、2.11.0 のタグはその公開を確かめてから打つ(順に公開する)
+
+## R13 — 2.11.0 の公開(2026-11-29)
+
+Refs R-20261128-14。
+
+- 2.10.0: 人間の指示で、Release run 46129008340 の artifact を空の `pkg/` に取り、sha256 が記録(`0b26c0b3…a209ca3`)と一致(実行)。人間が `gem push`。公開の sha は、v2 API と compact index の両方で一致(実行)。`pkg/` のファイルを消した
+- 人間がリリースの PR #167 をマージ → master `6e0277d`(CI run 46201187193 success)。タグの前の確認(実行): 断片は無い。`v2.10.0..6e0277d` は R12 の 3 コミットとリリースのコミット。実行時の依存 9 個は、CI run の開始(11/28 23:21 UTC)のあとに新しい版が出ていない。2.10.0 の公開を確かめてから打った
+- タグ `v2.11.0` → `6e0277d`(注釈つき)。Release run 46202331272 success。「Record sha256」は
+  `c3b1270937acdcbbc0f60cd3353d47683b34192f5a2e36596ea405db1cb5380f`。artifact を空の `pkg/` に取り、一致(実行)
+- 人間が `gem push`。公開の sha は、v2 API と compact index の両方で一致、latest は 2.11.0(実行)。`pkg/` のファイルを消し、`pkg/` は空
+
+## R14 — 2.12.0 の棚卸し(バンドル報告、2026-11-29)
+
+R-20261129-7 の 4 による。対象は master `4c445d7`(CI run 46248434076 success)。
+
+### `git log v2.11.0..4c445d7` の分類(マージを除く 2 コミット)
+
+| コミット | 中身 | 分類 |
+|---|---|---|
+| `1f81793` | #168 の計画書 | neutral(docs) |
+| `6c905c3` | #168: EventContext に `path_attribute :other_context`。AQL のパスと CONTAINS が other_context の中に入る。README(英語と日本語)に 1 文 | minor(引けるパスと CONTAINS の対象が増える。PATHABLE の挙動が変わる) |
+
+`git diff --stat v2.11.0..4c445d7 -- lib '*.gemspec' Gemfile Gemfile.lock README.rdoc`(実行)で変わったのは、
+`README.rdoc` と `lib/openehr/rm/composition.rb` の 2 つ(追加 7 行、削除 0 行)。
+`openehr.gemspec`、`Gemfile`、`Gemfile.lock` は変わっていない。
+
+### semver の判定: minor(2.12.0)
+
+- 例外だったパスが値を返し、CONTAINS の対象が増える。シグネチャは変わらない
+- いまの問い合わせの結果が変わりうる(other_context に当てはまる node があると、`CONTAINS ELEMENT` などの行が増える)。
+  `EventContext.path_attributes` と、COMPOSITION の `items_at_path`・`path_of_item` の結果も変わる。
+  前例(2.10.0 の #135、2.6.0 の #72・#70)にならって minor に含め、Upgrade note を History.txt に書いた
+- major も考えた。メソッドを消すことも、引数を変えることもしていない。結果が変わるのは、other_context を持つ COMPOSITION だけで、
+  そこは前は AQL で引けなかった(パスは例外、CONTAINS は入らなかった)
+- 依存の追加、`required_ruby_version` と `files` の変更は無い
+
+### リリースの PR で行うこと
+
+- 断片 1 つを `History.txt` の `=== 2.12.0` にまとめ、断片を消す。版の冒頭の文を足す。「Semver」の行は写さない
+- `lib/openehr/version.rb` を 2.12.0 にする
+- 版番号を変える PR なので、マージは人間。マージがタグの承認になる(R-20261126-4 の 1)
