@@ -10,9 +10,8 @@ A Ruby implementation of the openEHR specifications
 
 = Requirements
 
-* Supports the Ruby versions currently maintained upstream by Ruby core: 3.3, 3.4, and 4.0.
+* Supports Ruby 3.3, 3.4 and 4.0, at or above the 2026-11-18 security releases (3.3.14, 3.4.13, 4.0.10). Ruby 3.2 and earlier are not supported.
 * Developed with CRuby 4.0.10 on Linux; CI covers 3.3, 3.4, and 4.0.
-* Other versions, including 3.1 and 3.2, are not supported (both reached EOL).
 
 =Description
 
