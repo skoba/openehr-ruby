@@ -28,7 +28,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Clone the reference corpus (pointer, not a copy)
         run: git clone --depth 1 https://github.com/skoba/openehr-japanese-translation corpus-src
